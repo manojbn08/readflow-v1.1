@@ -1,0 +1,230 @@
+/* ReadFlow base CSS — minimal; most styles injected dynamically by styleEngine.js */
+
+#rf-simplify-btn:hover {
+  background: #2d2d4a !important;
+  border-color: rgba(99, 179, 237, 0.8) !important;
+}
+
+#rf-score-badge {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Paragraph Chunking ─── */
+[data-rf-chunk] {
+  position: relative;
+}
+
+/* Tiny leading dot — barely visible, just a breath of air between chunks */
+span.rf-chunk-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(99, 179, 237, 0.35);
+  margin-right: 6px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  flex-shrink: 0;
+}
+
+/* Fade-in animation for newly chunked paragraphs */
+[data-rf-chunk] {
+  animation: rf-chunk-fadein 0.25s ease forwards;
+}
+
+@keyframes rf-chunk-fadein {
+  from { opacity: 0.6; transform: translateY(2px); }
+  to   { opacity: 1;   transform: translateY(0);   }
+}
+
+/* ─── Vocabulary Tooltips ─── */
+span.rf-vocab-top {
+  border-bottom: 2px solid rgba(159, 122, 234, 0.55) !important;
+  cursor: help;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+span.rf-vocab-top:hover {
+  background: rgba(159, 122, 234, 0.12);
+}
+
+#rf-vocab-tip {
+  position: fixed;
+  z-index: 2147483647;
+  background: #1a1a2e;
+  color: #e8e8f0;
+  border: 1px solid rgba(159, 122, 234, 0.4);
+  border-radius: 12px;
+  padding: 13px 16px;
+  max-width: 300px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.18s, transform 0.18s;
+}
+#rf-vocab-tip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.rf-vocab-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.rf-vocab-word {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8e8f0;
+  letter-spacing: 0.02em;
+}
+.rf-vocab-pos {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(159,122,234,0.15);
+  color: #9f7aea;
+  border: 1px solid rgba(159,122,234,0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.rf-vocab-speak {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.rf-vocab-speak:hover { background: rgba(255,255,255,0.08); }
+.rf-vocab-syllables {
+  font-size: 11px;
+  color: #9f7aea;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+.rf-vocab-syllables span { color: #666; letter-spacing: 0; margin-left: 4px; }
+.rf-vocab-def {
+  font-size: 12px;
+  color: #c8c8d8;
+  line-height: 1.6;
+}
+.rf-vocab-loading {
+  color: #666;
+  font-style: italic;
+  animation: rf-pulse 1s ease-in-out infinite;
+}
+
+/* ─── TTS Word Highlight ─── */
+span.rf-tts-active {
+  background: rgba(236, 201, 75, 0.30) !important;
+  border-radius: 3px;
+  outline: 1.5px solid rgba(236, 201, 75, 0.5);
+  transition: background 0.08s;
+}
+
+/* ─── TTS Floating Bar ─── */
+#rf-tts-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  z-index: 2147483646;
+  background: #1a1a2e;
+  border: 1px solid rgba(99,179,237,0.3);
+  border-radius: 40px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  font-family: 'Lexend', sans-serif;
+  font-size: 12px;
+  color: #8888aa;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+#rf-tts-bar.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.rf-tts-label {
+  font-size: 11px;
+  color: #63b3ed;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.rf-tts-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.rf-tts-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  color: #e8e8f0;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.rf-tts-btn:hover { background: rgba(99,179,237,0.15); }
+.rf-tts-close {
+  font-size: 10px;
+  color: #8888aa;
+}
+.rf-tts-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rf-tts-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rf-tts-fill {
+  height: 100%;
+  width: 0%;
+  background: #63b3ed;
+  border-radius: 2px;
+  transition: width 0.2s;
+}
+.rf-tts-word-count {
+  font-size: 10px;
+  color: #666;
+  white-space: nowrap;
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Ruler itself is positioned/styled entirely via JS (rAF loop) */
+#rf-ruler {
+  /* Base styles set inline by readingRuler.js */
+  mix-blend-mode: multiply;
+}
+
+/* In dark-mode pages, use screen blend instead */
+@media (prefers-color-scheme: dark) {
+  #rf-ruler {
+    mix-blend-mode: screen;
+  }
+}

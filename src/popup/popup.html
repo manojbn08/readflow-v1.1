@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="rf-popup">
+
+    <!-- Header -->
+    <header class="rf-header">
+      <div class="rf-logo">
+        <div class="rf-logo-icon">R</div>
+        <span class="rf-logo-name">ReadFlow</span>
+      </div>
+      <label class="rf-toggle" title="Enable/Disable ReadFlow">
+        <input type="checkbox" id="enabledToggle">
+        <span class="rf-toggle-track">
+          <span class="rf-toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- Score Card -->
+    <div class="rf-score-card" id="scoreCard">
+      <div class="rf-score-ring-wrap">
+        <svg class="rf-score-ring" viewBox="0 0 80 80">
+          <circle class="rf-ring-bg" cx="40" cy="40" r="34" />
+          <circle class="rf-ring-fill" id="ringFill" cx="40" cy="40" r="34"
+            stroke-dasharray="213.6"
+            stroke-dashoffset="213.6"
+          />
+        </svg>
+        <div class="rf-score-center">
+          <div class="rf-score-num" id="scoreNum">—</div>
+          <div class="rf-score-label">score</div>
+        </div>
+      </div>
+      <div class="rf-score-details">
+        <div class="rf-score-title" id="scoreTitle">No data yet</div>
+        <div class="rf-score-sub">Updates every 30 seconds</div>
+        <div class="rf-score-breakdown" id="scoreBreakdown"></div>
+      </div>
+    </div>
+
+    <!-- Profile Selector -->
+    <div class="rf-section">
+      <div class="rf-section-label">Reading Profile</div>
+      <div class="rf-profile-grid" id="profileGrid">
+        <button class="rf-profile-btn" data-profile="dyslexic">
+          <span class="rf-profile-icon">👁️</span>
+          <span class="rf-profile-name">Declared<br>Dyslexic</span>
+          <span class="rf-profile-desc">Always on</span>
+        </button>
+        <button class="rf-profile-btn" data-profile="occasional">
+          <span class="rf-profile-icon">🌊</span>
+          <span class="rf-profile-name">Occasional<br>Reader</span>
+          <span class="rf-profile-desc">On when tired</span>
+        </button>
+        <button class="rf-profile-btn" data-profile="passive">
+          <span class="rf-profile-icon">🤖</span>
+          <span class="rf-profile-name">Fully<br>Passive</span>
+          <span class="rf-profile-desc">ML decides</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Font Selector -->
+    <div class="rf-section">
+      <div class="rf-section-label">Reading Font</div>
+      <div class="rf-font-grid" id="fontGrid">
+        <button class="rf-font-btn" data-font="lexend">
+          <span class="rf-font-preview lexend-preview">Aa</span>
+          <span class="rf-font-name">Lexend</span>
+          <span class="rf-font-desc">Reduces visual noise</span>
+        </button>
+        <button class="rf-font-btn" data-font="opendyslexic">
+          <span class="rf-font-preview od-preview">Aa</span>
+          <span class="rf-font-name">OpenDyslexic</span>
+          <span class="rf-font-desc">Weighted bottoms</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Typography Controls -->
+    <div class="rf-section">
+      <div class="rf-section-label">Typography</div>
+      <div class="rf-controls">
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Letter Spacing</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="letterSpacing"
+              min="0" max="0.3" step="0.01" value="0.12">
+            <span class="rf-slider-val" id="letterSpacingVal">0.12em</span>
+          </div>
+        </div>
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Line Height</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="lineHeight"
+              min="1.3" max="2.5" step="0.05" value="1.7">
+            <span class="rf-slider-val" id="lineHeightVal">1.7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay Controls -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Color Overlay
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="overlayToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-overlay-controls" id="overlayControls">
+        <div class="rf-color-presets" id="colorPresets">
+          <button class="rf-color-swatch active" data-color="#FFF8E7" style="background:#FFF8E7" title="Warm Cream"></button>
+          <button class="rf-color-swatch" data-color="#E8F5E9" style="background:#E8F5E9" title="Soft Green"></button>
+          <button class="rf-color-swatch" data-color="#FFF3E0" style="background:#FFF3E0" title="Amber Glow"></button>
+          <button class="rf-color-swatch" data-color="#E3F2FD" style="background:#E3F2FD" title="Sky Blue"></button>
+          <button class="rf-color-swatch" data-color="#F3E5F5" style="background:#F3E5F5" title="Lavender"></button>
+          <button class="rf-color-swatch" data-color="#FAFAFA" style="background:#FAFAFA;border:1px solid #ddd" title="Near White"></button>
+        </div>
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Opacity</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="overlayOpacity"
+              min="0.05" max="0.4" step="0.01" value="0.15">
+            <span class="rf-slider-val" id="overlayOpacityVal">15%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reader Mode -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Reader Mode
+        <span class="rf-badge">Strip distractions</span>
+      </div>
+      <button class="rf-action-btn" id="readerModeBtn">
+        📖 Activate Reader Mode
+      </button>
+    </div>
+
+    <!-- Paragraph Chunking -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Paragraph Chunking
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="chunkingToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-chunking-controls" id="chunkingControls">
+        <p class="rf-feature-desc">
+          Splits long paragraphs into shorter, digestible blocks so your eyes never lose their place mid-wall-of-text.
+        </p>
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Sentences / block</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="chunkMaxSentences"
+              min="1" max="6" step="1" value="3">
+            <span class="rf-slider-val" id="chunkMaxSentencesVal">3</span>
+          </div>
+        </div>
+        <div class="rf-chunk-preview" id="chunkPreview">
+          <div class="rf-chunk-block">Every long wall of text gets split here.</div>
+          <div class="rf-chunk-block">Each block gets breathing room.</div>
+          <div class="rf-chunk-block">This is how it looks on page.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus Mode -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Focus Mode
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="focusToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-focus-controls" id="focusControls">
+        <p class="rf-feature-desc">
+          Highlights your active paragraph and fades everything else away. Navigate with <strong style="color:#63b3ed">↑ ↓</strong> keys or just hover.
+        </p>
+
+        <!-- Effect style -->
+        <div class="rf-section-label" style="margin-top:2px">Effect</div>
+        <div class="rf-mode-row">
+          <button class="rf-mode-btn" data-focus-style="dim" id="focusStyleDim">
+            🌑 Dim only
+          </button>
+          <button class="rf-mode-btn" data-focus-style="blur" id="focusStyleBlur">
+            🌫 Blur only
+          </button>
+          <button class="rf-mode-btn active" data-focus-style="both" id="focusStyleBoth">
+            ✦ Both
+          </button>
+        </div>
+
+        <!-- Dim opacity -->
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Dim strength</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="focusDimOpacity"
+              min="0.1" max="0.85" step="0.05" value="0.55">
+            <span class="rf-slider-val" id="focusDimOpacityVal">55%</span>
+          </div>
+        </div>
+
+        <!-- Blur radius (only relevant when blur is on) -->
+        <div class="rf-control-row" id="focusBlurRow">
+          <label class="rf-ctrl-label">Blur radius</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="focusBlur"
+              min="0" max="12" step="1" value="4">
+            <span class="rf-slider-val" id="focusBlurVal">4px</span>
+          </div>
+        </div>
+
+        <!-- Transition speed -->
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Transition</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="focusTransition"
+              min="0" max="600" step="20" value="220">
+            <span class="rf-slider-val" id="focusTransitionVal">220ms</span>
+          </div>
+        </div>
+
+        <!-- Live preview -->
+        <div class="rf-focus-preview" id="focusPreview">
+          <div class="rf-focus-prev-para rf-focus-prev-inactive">
+            The quick brown fox jumps over the lazy dog and the cat slept on.
+          </div>
+          <div class="rf-focus-prev-para rf-focus-prev-active">
+            ◀ This is your active paragraph — crisp and clear while you read.
+          </div>
+          <div class="rf-focus-prev-para rf-focus-prev-inactive">
+            Far far away, behind the word mountains, lived the blind texts.
+          </div>
+        </div>
+
+        <!-- Detection methods (info only) -->
+        <div class="rf-focus-detect-row">
+          <span class="rf-detect-chip">🖱 Hover</span>
+          <span class="rf-detect-chip">⌨ ↑↓ Keys</span>
+          <span class="rf-detect-chip">📜 Scroll pos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading Ruler -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Reading Ruler
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="rulerToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-ruler-controls" id="rulerControls">
+        <p class="rf-feature-desc">
+          A soft highlight band follows your mouse, keeping your eyes locked to one line at a time.
+        </p>
+
+        <!-- Mode toggle -->
+        <div class="rf-mode-row">
+          <button class="rf-mode-btn active" data-mode="follow" id="modeFollow">
+            🖱 Follow mouse
+          </button>
+          <button class="rf-mode-btn" data-mode="line" id="modeLine">
+            📐 Snap to line
+          </button>
+        </div>
+
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Band height</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="rulerHeight"
+              min="16" max="80" step="2" value="36">
+            <span class="rf-slider-val" id="rulerHeightVal">36px</span>
+          </div>
+        </div>
+
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Opacity</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="rulerOpacity"
+              min="0.04" max="0.45" step="0.01" value="0.12">
+            <span class="rf-slider-val" id="rulerOpacityVal">12%</span>
+          </div>
+        </div>
+
+        <!-- Ruler colour swatches -->
+        <div class="rf-section-label" style="margin-top:10px">Ruler colour</div>
+        <div class="rf-color-presets" id="rulerColorPresets">
+          <button class="rf-color-swatch active" data-color="#63b3ed"
+            style="background:#63b3ed" title="Blue (default)"></button>
+          <button class="rf-color-swatch" data-color="#F6E05E"
+            style="background:#F6E05E" title="Yellow"></button>
+          <button class="rf-color-swatch" data-color="#68D391"
+            style="background:#68D391" title="Green"></button>
+          <button class="rf-color-swatch" data-color="#FBD38D"
+            style="background:#FBD38D" title="Amber"></button>
+          <button class="rf-color-swatch" data-color="#FC8181"
+            style="background:#FC8181" title="Coral"></button>
+          <button class="rf-color-swatch" data-color="#B794F4"
+            style="background:#B794F4" title="Lavender"></button>
+        </div>
+
+        <!-- Live preview strip -->
+        <div class="rf-ruler-preview" id="rulerPreview">
+          <div class="rf-ruler-preview-text">The quick brown fox jumps over the lazy dog.</div>
+          <div class="rf-ruler-band" id="rulerPreviewBand"></div>
+          <div class="rf-ruler-preview-text muted">Reading ruler will look like this on any page.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vocabulary Tooltips -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Vocabulary Tooltips
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="vocabToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-vocab-controls">
+        <p class="rf-feature-desc">
+          Marks the hardest words in each paragraph with a <span style="border-bottom:2px solid #9f7aea;color:#9f7aea">purple underline</span>. Hover for syllable breakdown, word type, and AI definition.
+        </p>
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Words per para</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="vocabTopN"
+              min="1" max="10" step="1" value="5">
+            <span class="rf-slider-val" id="vocabTopNVal">5</span>
+          </div>
+        </div>
+        <div class="rf-vocab-demo">
+          <span class="rf-vocab-demo-word">serendipitous</span>
+          <span style="color:var(--muted);font-size:11px">← hover example</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text-to-Speech -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        Text to Speech
+        <label class="rf-mini-toggle">
+          <input type="checkbox" id="ttsToggle">
+          <span class="rf-toggle-track small">
+            <span class="rf-toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+      <div class="rf-tts-controls-popup">
+        <p class="rf-feature-desc">
+          Hover any paragraph to reveal a <strong style="color:#63b3ed">🔊</strong> button. Word-by-word highlighting syncs as it reads. Shortcut: <kbd>Alt+S</kbd> to speak · <kbd>Alt+X</kbd> to stop.
+        </p>
+
+        <!-- Voice picker -->
+        <div class="rf-control-row" style="align-items:flex-start">
+          <label class="rf-ctrl-label" style="padding-top:4px">Voice</label>
+          <select class="rf-select" id="ttsVoiceSelect">
+            <option value="">Default</option>
+          </select>
+        </div>
+
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Speed</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="ttsRate"
+              min="0.5" max="2.0" step="0.05" value="1.0">
+            <span class="rf-slider-val" id="ttsRateVal">1.0×</span>
+          </div>
+        </div>
+
+        <div class="rf-control-row">
+          <label class="rf-ctrl-label">Pitch</label>
+          <div class="rf-slider-wrap">
+            <input type="range" class="rf-slider" id="ttsPitch"
+              min="0.5" max="2.0" step="0.05" value="1.0">
+            <span class="rf-slider-val" id="ttsPitchVal">1.0</span>
+          </div>
+        </div>
+
+        <div class="rf-tts-options-row">
+          <label class="rf-check-label">
+            <input type="checkbox" id="ttsHighlight" checked>
+            <span>Highlight words while reading</span>
+          </label>
+        </div>
+
+        <!-- Fallback notice -->
+        <div class="rf-tts-notice">
+          ⚡ Word sync uses boundary events in Chrome/Edge. Safari uses smart timer fallback automatically.
+        </div>
+
+        <button class="rf-action-btn" id="ttsTestBtn" style="margin-top:4px">
+          🔊 Test voice on this page
+        </button>
+      </div>
+    </div>
+
+    <!-- API Key -->
+    <div class="rf-section">
+      <div class="rf-section-label">
+        AI Features
+        <span class="rf-badge ai">Gemini</span>
+      </div>
+      <div class="rf-api-row">
+        <input type="password" class="rf-api-input" id="apiKey"
+          placeholder="Paste Gemini API key for AI simplify & define">
+        <button class="rf-api-save" id="apiSave">Save</button>
+      </div>
+      <div class="rf-api-hint">
+        Highlight any text on a page to use ✨ Simplify. Hover orange-underlined words for AI definitions.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="rf-footer">
+      <span>ReadFlow v1.3 · Privacy-first · No data sent</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "ReadFlow – Dyslexia & Reading Aid",
+  "version": "1.3.0",
+  "description": "Adaptive reading aid with behavioral tracking, AI simplification, paragraph chunking, reading ruler, focus mode, vocabulary tooltips, TTS, and dyslexia-friendly typography.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "contextMenus",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "vendor/readability.js",
+        "src/content/behaviorTracker.js",
+        "src/content/styleEngine.js",
+        "src/content/spaObserver.js",
+        "src/content/wordHelper.js",
+        "src/content/paragraphChunker.js",
+        "src/content/readingRuler.js",
+        "src/content/focusMode.js",
+        "src/content/vocabularyTooltips.js",
+        "src/content/ttsEngine.js",
+        "src/content/content.js"
+      ],
+      "css": ["src/content/readflow.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/readability.js",
+        "assets/*.png",
+        "assets/*.woff2"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}
